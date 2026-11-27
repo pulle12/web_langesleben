@@ -1,0 +1,108 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: var(--header-height);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--color-heading);
+}
+
+.logo:hover {
+  color: var(--color-heading);
+}
+
+.logoMark {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.logoAccent {
+  color: var(--color-green);
+}
+
+.logoClaim {
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.link {
+  position: relative;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-green-dark);
+  transition: background var(--transition), color var(--transition);
+}
+
+.link:hover {
+  background: var(--color-green-light);
+  color: var(--color-green-dark);
+}
+
+.active {
+  background: var(--color-orange);
+  color: var(--color-heading);
+}
+
+.active:hover {
+  background: var(--color-orange-dark);
+  color: var(--color-white);
+}
+
+@media (max-width: 600px) {
+  .logoClaim {
+    display: none;
+  }
+
+  .logoText {
+    font-size: 1.25rem;
+  }
+
+  .logoMark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .link {
+    padding: var(--space-2) var(--space-3);
+  }
+}
