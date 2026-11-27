@@ -1,0 +1,58 @@
+/* Design-Tokens Langes Leben
+   Farben angelehnt an die alte Seite (regional.tirol): Grün #5C7E38, Orange #F7951E */
+
+:root {
+  /* Farben */
+  --color-green: #5c7e38;
+  --color-green-dark: #3f5a25;
+  --color-green-light: #eef3e7;
+  --color-orange: #f7951e;
+  --color-orange-dark: #d5730c;
+  --color-orange-light: #fef1e0;
+
+  --color-text: #2b2b2b;
+  --color-text-soft: #555555;
+  --color-heading: #1f1f1f;
+  --color-bg: #ffffff;
+  --color-bg-soft: #f8f7f3;
+  --color-border: #e1e1e1;
+  --color-white: #ffffff;
+
+  /* Schriften */
+  --font-heading: "Josefin Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* Schriftgrößen (etwas größer als üblich, Zielgruppe 60+) */
+  --fs-small: 0.9375rem;
+  --fs-base: 1.125rem;
+  --fs-lead: 1.3125rem;
+  --fs-h4: 1.125rem;
+  --fs-h3: 1.375rem;
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --fs-h1: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem);
+
+  /* Abstände */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  /* Layout */
+  --container-width: 1200px;
+  --header-height: 84px;
+
+  /* Formen und Schatten */
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+  --shadow-s: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-m: 0 8px 24px rgba(31, 31, 31, 0.08);
+
+  --transition: 0.2s ease;
+}

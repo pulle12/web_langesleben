@@ -1,0 +1,30 @@
+.footer {
+  margin-top: auto;
+  padding-block: var(--space-6);
+  background: var(--color-green-dark);
+  color: rgba(255, 255, 255, 0.85);
+  border-top: 6px solid var(--color-orange);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--fs-small);
+}
+
+.inner strong {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-white);
+}
+
+.inner a {
+  color: var(--color-white);
+}
+
+.inner a:hover {
+  color: var(--color-orange);
+}
