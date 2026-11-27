@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
 import styles from "./Gesundheitsrechner.module.css";
 
 const questions = [
@@ -61,6 +62,9 @@ export default function Gesundheitsrechner() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState(initialAnswers);
   const [isComplete, setIsComplete] = useState(false);
+  const questionRef = useRef(null);
+  const progressRef = useRef(null);
+  const resultRef = useRef(null);
 
   const total = Object.values(answers).reduce((sum, value) => sum + value, 0);
   const score = Math.round((total / (questions.length * 7)) * 100);
@@ -68,6 +72,38 @@ export default function Gesundheitsrechner() {
   const weakestQuestion = questions.reduce((weakest, question) => (
     answers[question.id] < answers[weakest.id] ? question : weakest
   ), questions[0]);
+
+  useLayoutEffect(() => {
+    const animations = gsap.matchMedia();
+
+    animations.add("(prefers-reduced-motion: no-preference)", () => {
+      if (isComplete) {
+        gsap.fromTo(
+          resultRef.current,
+          { autoAlpha: 0, y: 12 },
+          { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" },
+        );
+        return;
+      }
+
+      gsap.fromTo(
+        questionRef.current,
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" },
+      );
+      gsap.fromTo(
+        progressRef.current,
+        { width: `${(step / questions.length) * 100}%` },
+        {
+          width: `${((step + 1) / questions.length) * 100}%`,
+          duration: 0.45,
+          ease: "power2.out",
+        },
+      );
+    });
+
+    return () => animations.revert();
+  }, [isComplete, step]);
 
   function updateAnswer(value) {
     const currentQuestion = questions[step];
@@ -116,10 +152,13 @@ export default function Gesundheitsrechner() {
                 <span>{Math.round(((step + 1) / questions.length) * 100)} %</span>
               </div>
               <div className={styles.progressTrack} aria-hidden="true">
-                <span style={{ width: `${((step + 1) / questions.length) * 100}%` }} />
+                <span
+                  ref={progressRef}
+                  style={{ width: `${((step + 1) / questions.length) * 100}%` }}
+                />
               </div>
 
-              <fieldset className={styles.question}>
+              <fieldset ref={questionRef} className={styles.question}>
                 <legend>{questions[step].question}</legend>
                 <p>{questions[step].hint}</p>
                 <label htmlFor={`answer-${questions[step].id}`}>
@@ -142,7 +181,7 @@ export default function Gesundheitsrechner() {
               </div>
             </>
           ) : (
-            <div className={styles.result}>
+            <div ref={resultRef} className={styles.result}>
               <div className={styles.score}>{score}<span>%</span></div>
               <div>
                 <span className={styles.resultLabel}>Dein Wochenbild</span>

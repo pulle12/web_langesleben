@@ -10,7 +10,7 @@ npm install
 npm run dev
 
 ## Stack
-React, Vite, React Router, GSAP, CSS Modules
+React, Vite, React Router, GSAP, CSS Modules. GSAP animiert dezente Übergänge im Gesundheitsrechner; bei reduzierter Bewegung werden die Animationen deaktiviert.
 
 ## Struktur & Doku
 Siehe docs/architektur.md, docs/design.md, docs/bildquellen.md
